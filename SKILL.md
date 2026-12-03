@@ -125,3 +125,18 @@ Full before/after from the video, with each edit annotated: [references/worked-e
 - Detectors are probabilistic and disagree with each other; non-native English writers' own text is often wrongly flagged. A score is not proof either way.
 - **The best strategy is to edit your own draft, not to generate from scratch.** Write your argument first. Then use this skill to revise. AI-edited human text reads as human on most detectors. AI-generated text, however styled, reads as AI on perplexity-based ones.
 - If the user wants to run a detector check, suggest they do it themselves. Do not loop rewrites purely to chase a score - that drifts toward spinning and hurts quality (ground rule 1).
+
+## What free humanizer tools actually do (tested December 2026)
+
+Two tools were tested on coursework paragraphs, then scored on ZeroGPT:
+
+| Tool | Approach | ZeroGPT result |
+|---|---|---|
+| **humanizeai.io** | Breaks compound sentences into simple SVO. Repeats connectors ("Because... Because..."). Simplifies vocabulary. Drops semicolons and dashes. | 0% on factual/citational paragraph; **100% on argumentative paragraph**. Not consistent. |
+| **humanizer.org** | Light paraphrase. Keeps compound structure. Minimal sentence splitting. | 75% AI. Barely helps. |
+
+**Key finding:** humanizeai.io scored 0% on a paragraph that was mostly citations and references (factual data), but 100% on a paragraph with argumentation and analysis. The tool's sentence-splitting trick works only when the content is already low-perplexity (data-heavy). It does not generalise.
+
+**What the 0% paragraph looked like:** simple SVO sentences ("Macro-environment analysis is done using PESTLE. SWOT analysis compares internal capabilities with external influences."), repeated sentence frames, no subordinate clauses. This style works for factual lists but sounds wrong in analytical writing.
+
+**Conclusion:** no free humanizer tool reliably defeats perplexity-based detectors on AI-generated prose. The sentence-splitting pattern can be used selectively on factual/data paragraphs, but it cannot rescue argumentative text. The only reliable path remains: write first, edit second.

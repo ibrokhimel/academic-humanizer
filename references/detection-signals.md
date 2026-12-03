@@ -50,3 +50,14 @@ Online "humanise" guides recommend humour, personal anecdotes, inconsistency and
 - Hedging and critique are not tricks - they are already expected in academic writing. AI rarely does them, so adding them improves the text *and* its human signal.
 - Signals 4, 5 and 6 overlap heavily (favourite expressions = overused transitions = safe vocabulary).
 - High lexical diversity (many different words) is an AI marker, not a human one. Humans use the same word repeatedly when discussing the same concept.
+
+## Free humanizer tools: tested and measured (December 2026)
+
+| Tool | Method | ZeroGPT on factual para | ZeroGPT on argumentative para |
+|---|---|---|---|
+| humanizeai.io | SVO splitting, connector repetition, vocabulary simplification | 0% | 100% |
+| humanizer.org | Light paraphrase, minimal restructuring | 75% | not tested |
+
+The 0% result came from a paragraph that was mostly references and appendix pointers (low-perplexity data). The same tool scored 100% on a paragraph with economic analysis and hedging. Sentence splitting lowers structural complexity but cannot change token-level predictability in argumentative prose.
+
+No tested tool reliably bypasses perplexity-based detectors on AI-generated text.
